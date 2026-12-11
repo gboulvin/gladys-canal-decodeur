@@ -1,21 +1,27 @@
 # Canal+ (décodeur)
 
-Integración de Canal+ (décodeur) para Gladys Assistant.
+Controle su decodificador Canal+ UHD / G9 desde Gladys en la red local (sin nube).
 
 ## Instalación
 
-1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
-2. Busque **Canal+ (décodeur)** y haga clic en **Instalar**.
-3. Espere a que el contenedor arranque: la integración aparece en la lista.
+En Gladys, abra **Integraciones**, luego la tienda de integraciones externas, busque **Canal+ (décodeur)** y haga clic en **Instalar**.
 
 ## Configuración
 
-Abra la pestaña **Configuración** de la integración y rellene los campos solicitados. Cada campo se explica directamente en la pantalla. Guarde: la integración se conecta y muestra su estado.
+Introduzca la **Dirección del decodificador** (dirección IP en su red; resérvela en su router para que no cambie). El puerto y la ruta de comandos solo se cambian si su equipo usa otros. Haga clic en **Probar la conexión**.
+
+> Importante: Canal+ no publica ninguna API local oficial. Esta integración envía las teclas del mando por HTTP al estilo de las cajas de operadores franceses. No se ha verificado en un G9 real: si la prueba falla, ajuste el puerto y la ruta e informe en una issue.
 
 ## Uso
 
-Los dispositivos encontrados por la integración aparecen en Gladys. Puede añadirlos a sus paneles y usarlos en sus escenas.
+El dispositivo **Canal+ decoder** ofrece un interruptor de encendido/espera (estado leído cada minuto) y un sensor «accesible».
+
+## Escenas y paneles
+
+- **Disparadores**: decodificador encendido o apagado (filtro por nuevo estado), decodificador inaccesible.
+- **Acciones**: pulsar una tecla (encendido, volumen, canales, flechas, OK, atrás, menú, reproducir/pausa) y encender o apagar el decodificador (comprueba el resultado).
+- **Widget** «Decodificador Canal+»: estado en directo, dirección y botones de encendido, silencio y volumen.
 
 ## Ayuda
 
-¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra un issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-canal-decodeur/issues).
+¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra una issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-canal-decodeur/issues).
