@@ -1,20 +1,26 @@
 # Canal+ (décodeur)
 
-Décodeurs Canal+ (UHD / G9)
+Control your Canal+ UHD / G9 decoder from Gladys over the local network (no cloud).
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **Canal+ (décodeur)** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+In Gladys, open **Integrations**, then the external integrations store, search for **Canal+ (décodeur)** and click **Install**.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Fill in the **Decoder address** (IP address on your network; reserve it in your router so it does not change). The port and the command path only need changing if your box uses other ones. Click **Test the connection**.
+
+> Important: Canal+ publishes no official local API. This integration sends the remote control keys over HTTP in the style of French operator boxes. It has not been verified on a real G9: if the test fails, adjust the port and path, and report your findings in an issue.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The **Canal+ decoder** device offers a power switch (state read every minute) and a "reachable" sensor.
+
+## Scenes and dashboards
+
+- **Triggers**: decoder switched on or off (filter on the new state), decoder unreachable.
+- **Actions**: press a remote key (power, volume, channels, arrows, OK, back, menu, play/pause) and turn the decoder on or off (checks the result).
+- **Widget** "Canal+ decoder": live power state, address, and buttons for power, mute and volume.
 
 ## Help
 

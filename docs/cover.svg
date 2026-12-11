@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b0b0d"/>
+  <rect x="0" y="0" width="800" height="12" fill="#ffffff"/>
+  <!-- decoder box -->
+  <rect x="190" y="110" width="420" height="120" rx="18" fill="#1d1d22" stroke="#ffffff" stroke-width="4"/>
+  <rect x="215" y="135" width="150" height="14" rx="7" fill="#3a3a42"/>
+  <circle cx="560" cy="170" r="14" fill="#ffffff"/>
+  <circle cx="560" cy="170" r="6" fill="#0b0b0d"/>
+  <rect x="215" y="185" width="90" height="10" rx="5" fill="#2a2a31"/>
+  <!-- signal waves -->
+  <path d="M330 90 q70 -50 140 0" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M355 70 q45 -30 90 0" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.6"/>
+  <!-- title -->
+  <text x="400" y="340" font-family="DejaVu Sans, Arial, sans-serif" font-size="84" font-weight="bold" fill="#ffffff" text-anchor="middle">CANAL+</text>
+  <text x="400" y="400" font-family="DejaVu Sans, Arial, sans-serif" font-size="44" fill="#d0d0d6" text-anchor="middle">Décodeur UHD / G9</text>
+  <text x="400" y="470" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" fill="#8a8a94" text-anchor="middle">Gladys Assistant · local</text>
+</svg>

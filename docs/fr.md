@@ -1,20 +1,26 @@
 # Canal+ (décodeur)
 
-Intégration Canal+ (décodeur) pour Gladys Assistant.
+Pilotez votre décodeur Canal+ UHD / G9 depuis Gladys sur le réseau local (sans cloud).
 
 ## Installation
 
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
-2. Cherchez **Canal+ (décodeur)** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes, cherchez **Canal+ (décodeur)** et cliquez sur **Installer**.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Renseignez l'**Adresse du décodeur** (adresse IP sur votre réseau ; réservez-la dans votre box pour qu'elle ne change pas). Le port et le chemin des commandes ne sont à modifier que si votre boîtier en utilise d'autres. Cliquez sur **Tester la connexion**.
+
+> Important : Canal+ ne publie aucune API locale officielle. Cette intégration envoie les touches de télécommande en HTTP, à la manière des box d'opérateurs français. Elle n'a pas été vérifiée sur un vrai G9 : si le test échoue, ajustez le port et le chemin, et partagez vos observations dans une issue.
 
 ## Utilisation
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+L'appareil **Canal+ decoder** propose un interrupteur marche/veille (état lu chaque minute) et un capteur « joignable ».
+
+## Scènes et tableaux de bord
+
+- **Déclencheurs** : décodeur allumé ou éteint (filtre sur le nouvel état), décodeur injoignable.
+- **Actions** : appuyer sur une touche (marche/arrêt, volume, chaînes, flèches, OK, retour, menu, lecture/pause) et allumer ou éteindre le décodeur (vérifie le résultat).
+- **Widget** « Décodeur Canal+ » : état en direct, adresse, et boutons marche/arrêt, muet et volume.
 
 ## Aide
 

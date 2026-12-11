@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Canal+ (décodeur) integration, created from the Gladys JavaScript template.
+- Local control of a Canal+ UHD / G9 decoder over HTTP: power switch, reachable sensor, status polling.
+- Scene triggers (power changed, decoder unreachable), scene actions (press a key, turn on/off) and a dashboard widget.
+- Connection test button, and manifest texts in English, French, German and Spanish.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1, unchanged).
+
+### Removed
+
+- The demo devices, the weather example (`src/weather.js`) and their manifest entries, tests and docs.
 
 [Unreleased]: https://github.com/gboulvin/gladys-canal-decodeur/commits/main

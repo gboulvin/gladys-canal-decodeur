@@ -3,176 +3,478 @@
   "type": "device",
   "name": "Canal+ (décodeur)",
   "description": {
-    "en": "Décodeurs Canal+ (UHD / G9)",
-    "fr": "Intégration Canal+ (décodeur) pour Gladys Assistant.",
-    "de": "Canal+ (décodeur)-Integration für Gladys Assistant.",
-    "es": "Integración de Canal+ (décodeur) para Gladys Assistant."
+    "en": "Control your Canal+ UHD / G9 decoder from Gladys over the local network",
+    "fr": "Pilotez votre décodeur Canal+ UHD / G9 depuis Gladys sur le réseau local",
+    "de": "Steuern Sie Ihren Canal+ UHD / G9 Decoder in Gladys über das lokale Netz",
+    "es": "Controle su decodificador Canal+ UHD / G9 desde Gladys en la red local"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-canal-decodeur:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-canal-decodeur/main/cover.png",
   "categories": ["multimedia"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the IP address of your decoder (reserve it in your router so it does not change). The decoder and Gladys must be on the same network.",
+        "fr": "Saisissez l'adresse IP de votre décodeur (réservez-la dans votre box pour qu'elle ne change pas). Le décodeur et Gladys doivent être sur le même réseau.",
+        "de": "Geben Sie die IP-Adresse Ihres Decoders ein (im Router reservieren, damit sie sich nicht ändert). Decoder und Gladys müssen im selben Netz sein.",
+        "es": "Introduzca la dirección IP de su decodificador (resérvela en su router para que no cambie). El decodificador y Gladys deben estar en la misma red."
+      }
     },
     {
-      "key": "latitude",
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Decoder address",
+        "fr": "Adresse du décodeur",
+        "de": "Adresse des Decoders",
+        "es": "Dirección del decodificador"
+      },
+      "description": {
+        "en": "IP address or host name of the decoder on your network.",
+        "fr": "Adresse IP ou nom d'hôte du décodeur sur votre réseau.",
+        "de": "IP-Adresse oder Hostname des Decoders in Ihrem Netz.",
+        "es": "Dirección IP o nombre de host del decodificador en su red."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
+    },
+    {
+      "key": "port",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Port",
+        "fr": "Port",
+        "de": "Port",
+        "es": "Puerto"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "HTTP port of the decoder remote control.",
+        "fr": "Port HTTP de la télécommande du décodeur.",
+        "de": "HTTP-Port der Decoder-Fernbedienung.",
+        "es": "Puerto HTTP del mando del decodificador."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 8080,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "command_path",
+      "type": "string",
+      "label": {
+        "en": "Command path",
+        "fr": "Chemin des commandes",
+        "de": "Befehlspfad",
+        "es": "Ruta de comandos"
+      },
+      "description": {
+        "en": "Path of the remote control endpoint. Change it only if your box uses another one.",
+        "fr": "Chemin de la télécommande. À modifier seulement si votre boîtier en utilise un autre.",
+        "de": "Pfad der Fernbedienung. Nur ändern, wenn Ihr Gerät einen anderen nutzt.",
+        "es": "Ruta del mando. Cámbiela solo si su equipo usa otra."
+      },
+      "required": false,
+      "default": "/remoteControl/cmd"
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the decoder status is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de l'état du décodeur, en secondes (une minute minimum).",
+        "de": "Wie oft der Decoderstatus gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del estado, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "power_changed",
+      "label": {
+        "en": "Decoder switched on or off",
+        "fr": "Décodeur allumé ou éteint",
+        "de": "Decoder ein- oder ausgeschaltet",
+        "es": "Decodificador encendido o apagado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The decoder went on or into standby (seen at the next status read).",
+        "fr": "Le décodeur s'est allumé ou mis en veille (vu à la prochaine lecture).",
+        "de": "Der Decoder wurde ein- oder in Standby geschaltet (beim nächsten Lesen erkannt).",
+        "es": "El decodificador se encendió o pasó a espera (visto en la siguiente lectura)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Decoder",
+            "fr": "Décodeur",
+            "de": "Decoder",
+            "es": "Decodificador"
+          }
         },
         {
-          "key": "target",
+          "key": "state",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Standby",
+                "fr": "En veille",
+                "de": "Standby",
+                "es": "En espera"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New state (on/off)",
+            "fr": "Nouvel état (on/off)",
+            "de": "Neuer Zustand (on/off)",
+            "es": "Nuevo estado (on/off)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "decoder_unreachable",
+      "label": {
+        "en": "Decoder unreachable",
+        "fr": "Décodeur injoignable",
+        "de": "Decoder nicht erreichbar",
+        "es": "Decodificador inaccesible"
+      },
+      "description": {
+        "en": "The decoder stopped answering on the network.",
+        "fr": "Le décodeur ne répond plus sur le réseau.",
+        "de": "Der Decoder antwortet im Netz nicht mehr.",
+        "es": "El decodificador dejó de responder en la red."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Decoder",
+            "fr": "Décodeur",
+            "de": "Decoder",
+            "es": "Decodificador"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "send_key",
+      "label": {
+        "en": "Press a remote key",
+        "fr": "Appuyer sur une touche",
+        "de": "Fernbedienungstaste drücken",
+        "es": "Pulsar una tecla del mando"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Send a remote control key to the decoder.",
+        "fr": "Envoie une touche de télécommande au décodeur.",
+        "de": "Sendet eine Fernbedienungstaste an den Decoder.",
+        "es": "Envía una tecla del mando al decodificador."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
+          "key": "key",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Key",
+            "fr": "Touche",
+            "de": "Taste",
+            "es": "Tecla"
+          },
+          "required": true,
+          "default": "ok",
+          "options": [
+            {
+              "value": "power",
+              "label": {
+                "en": "Power",
+                "fr": "Marche/arrêt",
+                "de": "Ein/Aus",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "mute",
+              "label": {
+                "en": "Mute",
+                "fr": "Muet",
+                "de": "Stumm",
+                "es": "Silencio"
+              }
+            },
+            {
+              "value": "volume_up",
+              "label": {
+                "en": "Volume up",
+                "fr": "Volume +",
+                "de": "Lauter",
+                "es": "Subir volumen"
+              }
+            },
+            {
+              "value": "volume_down",
+              "label": {
+                "en": "Volume down",
+                "fr": "Volume -",
+                "de": "Leiser",
+                "es": "Bajar volumen"
+              }
+            },
+            {
+              "value": "channel_up",
+              "label": {
+                "en": "Channel up",
+                "fr": "Chaîne +",
+                "de": "Kanal +",
+                "es": "Canal +"
+              }
+            },
+            {
+              "value": "channel_down",
+              "label": {
+                "en": "Channel down",
+                "fr": "Chaîne -",
+                "de": "Kanal -",
+                "es": "Canal -"
+              }
+            },
+            {
+              "value": "up",
+              "label": {
+                "en": "Up",
+                "fr": "Haut",
+                "de": "Hoch",
+                "es": "Arriba"
+              }
+            },
+            {
+              "value": "down",
+              "label": {
+                "en": "Down",
+                "fr": "Bas",
+                "de": "Runter",
+                "es": "Abajo"
+              }
+            },
+            {
+              "value": "left",
+              "label": {
+                "en": "Left",
+                "fr": "Gauche",
+                "de": "Links",
+                "es": "Izquierda"
+              }
+            },
+            {
+              "value": "right",
+              "label": {
+                "en": "Right",
+                "fr": "Droite",
+                "de": "Rechts",
+                "es": "Derecha"
+              }
+            },
+            {
+              "value": "ok",
+              "label": {
+                "en": "OK",
+                "fr": "OK",
+                "de": "OK",
+                "es": "OK"
+              }
+            },
+            {
+              "value": "back",
+              "label": {
+                "en": "Back",
+                "fr": "Retour",
+                "de": "Zurück",
+                "es": "Atrás"
+              }
+            },
+            {
+              "value": "menu",
+              "label": {
+                "en": "Menu",
+                "fr": "Menu",
+                "de": "Menü",
+                "es": "Menú"
+              }
+            },
+            {
+              "value": "play_pause",
+              "label": {
+                "en": "Play/Pause",
+                "fr": "Lecture/Pause",
+                "de": "Wiedergabe/Pause",
+                "es": "Reproducir/Pausa"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "sent",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Key sent",
+            "fr": "Touche envoyée",
+            "de": "Taste gesendet",
+            "es": "Tecla enviada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_power",
+      "label": {
+        "en": "Turn the decoder on or off",
+        "fr": "Allumer ou éteindre le décodeur",
+        "de": "Decoder ein- oder ausschalten",
+        "es": "Encender o apagar el decodificador"
+      },
+      "description": {
+        "en": "Put the decoder on or in standby, and check the result.",
+        "fr": "Allume le décodeur ou le met en veille, et vérifie le résultat.",
+        "de": "Schaltet den Decoder ein oder in Standby und prüft das Ergebnis.",
+        "es": "Enciende el decodificador o lo pone en espera y comprueba el resultado."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "required": true,
+          "default": "on",
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Standby",
+                "fr": "En veille",
+                "de": "Standby",
+                "es": "En espera"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "power",
+          "type": "boolean",
+          "label": {
+            "en": "Decoder is on",
+            "fr": "Décodeur allumé",
+            "de": "Decoder ist an",
+            "es": "Decodificador encendido"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "decoder_status",
+      "label": {
+        "en": "Canal+ decoder",
+        "fr": "Décodeur Canal+",
+        "de": "Canal+ Decoder",
+        "es": "Decodificador Canal+"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Decoder power state and remote buttons (power, mute, volume).",
+        "fr": "État du décodeur et touches (marche, muet, volume).",
+        "de": "Decoderstatus und Tasten (Ein/Aus, Stumm, Lautstärke).",
+        "es": "Estado del decodificador y teclas (encendido, silencio, volumen)."
+      },
+      "icon": "tv",
       "action_timeout_seconds": 15
     }
   ]

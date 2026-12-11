@@ -1,21 +1,27 @@
 # Canal+ (décodeur)
 
-Canal+ (décodeur)-Integration für Gladys Assistant.
+Steuern Sie Ihren Canal+ UHD / G9 Decoder in Gladys über das lokale Netz (ohne Cloud).
 
 ## Installation
 
-1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
-2. Suchen Sie **Canal+ (décodeur)** und klicken Sie auf **Installieren**.
-3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
+Öffnen Sie in Gladys **Integrationen** und den Store für externe Integrationen, suchen Sie **Canal+ (décodeur)** und klicken Sie auf **Installieren**.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Tragen Sie die **Adresse des Decoders** ein (IP-Adresse in Ihrem Netz; im Router reservieren, damit sie sich nicht ändert). Port und Befehlspfad müssen nur geändert werden, wenn Ihr Gerät andere nutzt. Klicken Sie auf **Verbindung testen**.
 
-## Verwendung
+> Wichtig: Canal+ veröffentlicht keine offizielle lokale API. Diese Integration sendet die Fernbedienungstasten per HTTP nach dem Muster französischer Provider-Boxen. Sie wurde nicht an einem echten G9 geprüft: Schlägt der Test fehl, passen Sie Port und Pfad an und berichten Sie in einem Issue.
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+## Nutzung
+
+Das Gerät **Canal+ decoder** bietet einen Ein/Standby-Schalter (Status minütlich gelesen) und einen Sensor „erreichbar“.
+
+## Szenen und Dashboards
+
+- **Auslöser**: Decoder ein- oder ausgeschaltet (Filter nach neuem Zustand), Decoder nicht erreichbar.
+- **Aktionen**: Fernbedienungstaste drücken (Ein/Aus, Lautstärke, Kanäle, Pfeile, OK, Zurück, Menü, Wiedergabe/Pause) und Decoder ein- oder ausschalten (prüft das Ergebnis).
+- **Widget** „Canal+ Decoder“: Live-Status, Adresse und Tasten für Ein/Aus, Stumm und Lautstärke.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-canal-decodeur/issues).
+Fragen oder Probleme? Fragen Sie im [Gladys-Community-Forum](https://community.gladysassistant.com) oder öffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-canal-decodeur/issues).
