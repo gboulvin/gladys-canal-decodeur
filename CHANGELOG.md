@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-11
+
 ## [1.1.0] - 2026-12-11
 
 ### Added
@@ -27,5 +29,6 @@ the notes of the version's GitHub Release.
 
 - The demo devices, the weather example (`src/weather.js`) and their manifest entries, tests and docs.
 
-[Unreleased]: https://github.com/gboulvin/gladys-canal-decodeur/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/gboulvin/gladys-canal-decodeur/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/gboulvin/gladys-canal-decodeur/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/gboulvin/gladys-canal-decodeur/releases/tag/v1.1.0
