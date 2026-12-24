@@ -1,6 +1,6 @@
 {
   "name": "gladys-canal-decodeur",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "Canal+ (décodeur) integration for Gladys Assistant: local control of Canal+ UHD / G9 decoders.",
   "type": "module",
